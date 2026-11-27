@@ -1,8 +1,9 @@
 -- CONTROL: 45-088
--- FORMULA: Rind.(1900,1910,1920,1930,1940,1960) COL1 >= COL2
+-- FORMULA: Cap.I Rind.(1900,1910,1920,1930,1940,1960) COL1 >= COL2
 -- PRIORITATEA: 1
 -- STATUT: 1
 -- Model: CIs2/CONTROLS.txt (control 45-046)
+-- CIs2/STRUCTURA_BAZEI.txt: Cap.I = 399
 -- Regula se verifica separat pentru fiecare rand.
 SELECT DISTINCT
     'Rind.' || D.RIND || ': COL1=' ||
@@ -20,7 +21,7 @@ WHERE
     (D.CAPITOL_VERS = :CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
     (D.ID_MD = :ID_MD OR :ID_MD = -1) AND
     D.FORM = 45 AND
-    D.CAPITOL IN (399, 401) AND
+    D.CAPITOL IN (399) AND
     D.RIND IN ('1900', '1910', '1920', '1930', '1940', '1960')
 GROUP BY
     D.RIND
