@@ -1,0 +1,1424 @@
+﻿CONTROL,FORMULA,SQL_TEXT,PRIORITATEA,STATUT
+45-046,Rind.(1110-1486,1490,1500,1610,1620-1690,1900-1940,1960,7100-7520)COL1>=Rind.(1110-1486,1490,1500,1610,1620-1690,1900-1940,1960,7100-7520)COL2,SELECT DISTINCT 
+  'Rind.'||D.RIND||': COL1='||
+  NVAL(SUM(D.COL1)) ||' < COL2= '||
+  NVAL(SUM(D.COL2))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399,401) AND
+  D.RIND IN ('1110','1120','1130','1140','1150','1160','1170','1180','1190','1191','1210','1220','1230','1231',
+             '1232','1233','1234','1235','1236','1240','1241','1300','1400','1410','1420','1430','1431','1440','1450','1460','1470','1480','1481','1482','1483','1484',
+             '1485','1486','1490','1500','1610','1620','1621','1622','1623','1624','1625','1626','1627','1628','1629','1630','1631','1632','1633',
+             '1634','1635','1636','1640','1650','1660','1670','1680','1681','1682','1690','1900','1910','1920','1930','1940',
+             '1960','7100','7110','7120','7130','7140','7200','7210','7220','7230','7240','7250','7260','7300','7310','7320','7330','7400','7410','7420','7430','7440','7450',
+             '7460','7470','7480','7490','7500','7510','7520')
+GROUP BY
+  D.RIND
+HAVING
+  NVAL(SUM(D.COL1)) <
+  NVAL(SUM(D.COL2)),1,1
+45-047,Rind.(1110-1431,1450,1460,1492,1500,1910,7100-7520)COL3>=Rind.(1110-1431,1450,1460,1492,1500,1910,7100-7520)COL4,SELECT DISTINCT 
+  'Rind.'||D.RIND||': COL3='||
+  NVAL(SUM(D.COL3)) ||' < COL4= '||
+  NVAL(SUM(D.COL4))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399,401) AND
+  D.RIND IN ('1110','1120','1130','1140','1150','1160','1170','1180','1190','1191','1210','1220','1230','1231',
+             '1232','1233','1234','1235','1236','1240','1241','1300','1400','1410','1420','1430','1431','1450','1460','1492','1500','1910',
+             '7100','7110','7120','7130','7140','7200','7210','7220','7230','7240','7250','7260','7300','7310','7320','7330','7400','7410','7420','7430','7440','7450',
+             '7460','7470','7480','7490','7500','7510','7520')
+GROUP BY
+  D.RIND
+HAVING
+  NVAL(SUM(D.COL3)) <
+  NVAL(SUM(D.COL4)),1,1
+45-048,Rind.(1190)>=Rind.(1191) pe coloanele 1,2,3,4,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ', '2', 'COL2 ', '3', 'COL3 ', '4', 'COL4 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1190') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)) ||' < '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('1191') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '2' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '3' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '4' AS NR_COLUMN FROM DUAL                                
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('1190','1191')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('1190') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)) < 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1191') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)),1,1
+45-049,Rind.(1230)=Rind.(1231+1232+1233+1234+1235+1236) pe toate coloanele,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ', '2', 'COL2 ', '3', 'COL3 ', '4', 'COL4 ', '5', 'COL5 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1230') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4, '5', D.COL5) END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('1231','1232','1233','1234','1235','1236') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4, '5', D.COL5) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '2' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '3' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '4' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '5' AS NR_COLUMN FROM DUAL                                 
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('1230','1231','1232','1233','1234','1235','1236')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('1230') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4, '5', D.COL5) END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1231','1232','1233','1234','1235','1236') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4, '5', D.COL5) END)),1,1
+45-050,Rind.(1240)>=Rind.(1241) pe toate coloanele,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ', '2', 'COL2 ', '3', 'COL3 ', '4', 'COL4 ', '5', 'COL5 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1240') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4, '5', D.COL5) END)) ||' < '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('1241') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4, '5', D.COL5) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '2' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '3' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '4' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '5' AS NR_COLUMN FROM DUAL                                 
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('1240','1241')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('1240') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4, '5', D.COL5) END)) < 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1241') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4, '5', D.COL5) END)),1,1
+45-051,Rind.(1300)=Rind.(de la 1110 pina la 1190+1210+1220+1230+1240) pe toate coloanele,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ', '2', 'COL2 ', '3', 'COL3 ', '4', 'COL4 ', '5', 'COL5 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1300') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4, '5', D.COL5) END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('1110','1120','1130','1140','1150','1160','1170','1180','1190','1210','1220','1230','1240') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4, '5', D.COL5) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '2' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '3' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '4' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '5' AS NR_COLUMN FROM DUAL                                 
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('1300','1110','1120','1130','1140','1150','1160','1170','1180','1190','1210','1220','1230','1240')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('1300') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4, '5', D.COL5) END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1110','1120','1130','1140','1150','1160','1170','1180','1190','1210','1220','1230','1240') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4, '5', D.COL5) END)),1,1
+45-052,Rind.(1430)>=Rind.(1431) pe coloanele 1,2,3,4,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ', '2', 'COL2 ', '3', 'COL3 ', '4', 'COL4 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1430') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)) ||' < '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('1431') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '2' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '3' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '4' AS NR_COLUMN FROM DUAL                                
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('1430','1431')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('1430') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)) < 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1431') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)),1,1
+45-053,Rind.(1400)=Rind.(de la 1410+1420+1430+1440 pina la 1410+1420+1430+1440) pe coloanele 1,2,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ', '2', 'COL2 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1400') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2) END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('1410','1420','1430','1440','1450','1460','1470','1480','1490','1500') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '2' AS NR_COLUMN FROM DUAL                             
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('1400','1410','1420','1430','1440','1450','1460','1470','1480','1490','1500')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('1400') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2) END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1410','1420','1430','1440','1450','1460','1470','1480','1490','1500') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2) END)),1,1
+45-054,Rind.(1490)>=Rind.(1491+1492) pe COL2,SELECT
+  NVAL(SUM(CASE WHEN D.RIND IN ('1490') THEN D.COL2 END)) ||' < '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('1491','1492') THEN D.COL2 END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('1490','1491','1492')
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('1490') THEN D.COL2 END)) < 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1491','1492') THEN D.COL2 END)),1,1
+45-055,Rind.(1480)=Rind.(1481+1482+1483+1484+1485+1486) pe coloanele 1,2,3,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ', '2', 'COL2 ', '3', 'COL3 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1480') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3) END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('1481','1482','1483','1484','1485','1486') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '2' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '3' AS NR_COLUMN FROM DUAL                               
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('1480','1481','1482','1483','1484','1485','1486')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('1480') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3) END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1481','1482','1483','1484','1485','1486') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3) END)),1,1
+45-056,Rind.(1620)=Rind.(1621+1622+1623+1624+1625+1626+1627+1628+1629+1630+1631+1632+1633+1634+1635+1636) pe coloanele 1,2,3,5,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ', '2', 'COL2 ', '3', 'COL3 ', '5', 'COL5 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1620') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '5', D.COL5) END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('1621','1622','1623','1624','1625','1626','1627','1628','1629','1630','1631','1632','1633','1634','1635','1636') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '5', D.COL5) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '2' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '3' AS NR_COLUMN FROM DUAL UNION                                                                   
+       SELECT '5' AS NR_COLUMN FROM DUAL                                 
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('1620','1621','1622','1623','1624','1625','1626','1627','1628','1629','1630','1631','1632','1633','1634','1635','1636')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('1620') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '5', D.COL5) END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1621','1622','1623','1624','1625','1626','1627','1628','1629','1630','1631','1632','1633','1634','1635','1636') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '5', D.COL5) END)),1,1
+45-057,Rind.(1680)=Rind.(1681+1682) pe coloanele 1,2,3,5,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ', '2', 'COL2 ', '3', 'COL3 ', '5', 'COL5 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1680') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '5', D.COL5) END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('1681','1682') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '5', D.COL5) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '2' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '3' AS NR_COLUMN FROM DUAL UNION                                                                  
+       SELECT '5' AS NR_COLUMN FROM DUAL                                 
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('1680','1681','1682')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('1680') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '5', D.COL5) END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1681','1682') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '5', D.COL5) END)),1,1
+45-058,Rind.(1700)=Rind.(1610+1620+1640+1650+1660+1670+1680+1690) pe COL1,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1700') THEN DECODE(CC.NR_COLUMN, '1', D.COL1) END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('1610','1620','1640','1650','1660','1670','1680','1690') THEN DECODE(CC.NR_COLUMN, '1', D.COL1) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL                               
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('1700','1610','1620','1640','1650','1660','1670','1680','1690')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('1700') THEN DECODE(CC.NR_COLUMN, '1', D.COL1) END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1610','1620','1640','1650','1660','1670','1680','1690') THEN DECODE(CC.NR_COLUMN, '1', D.COL1) END)),1,1
+45-059,Rind.(1800)COL3=Rind.(1620)COL3+Rind.(6100)COL2,SELECT
+  NVAL(SUM(CASE WHEN D.RIND IN ('1800') THEN D.COL3 END)) ||' <> '||
+  (NVAL(SUM(CASE WHEN D.RIND IN ('1620') THEN D.COL3 END))+
+  NVAL(SUM(CASE WHEN D.RIND IN ('6100') THEN D.COL2 END))  
+  )
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399,400) AND
+  D.RIND IN ('1800','1620','6100')
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('1800') THEN D.COL3 END)) <> 
+  (NVAL(SUM(CASE WHEN D.RIND IN ('1620') THEN D.COL3 END))+
+  NVAL(SUM(CASE WHEN D.RIND IN ('6100') THEN D.COL2 END)) )
+,1,1
+45-060,Rind.(1800)COL5=Rind.(1620)COL5,SELECT
+  NVAL(SUM(CASE WHEN D.RIND IN ('1800') THEN D.COL5 END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('1620') THEN D.COL5 END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('1800','1620')
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('1800') THEN D.COL5 END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1620') THEN D.COL5 END))
+,1,1
+45-060.1,Rind.(1190)COL3=Rind.(1190)COL4,SELECT
+  NVAL(SUM(CASE WHEN D.RIND IN ('1190') THEN D.COL3 END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('1190') THEN D.COL4 END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('1190')
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('1190') THEN D.COL3 END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1190') THEN D.COL4 END))
+,1,1
+45-060.2,Rind.(1191)COL3=Rind.(1191)COL4,SELECT
+  NVAL(SUM(CASE WHEN D.RIND IN ('1191') THEN D.COL3 END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('1191') THEN D.COL4 END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('1191')
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('1191') THEN D.COL3 END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1191') THEN D.COL4 END))
+,1,1
+45-061,Rind.(1950)COL1>=Rind.(1951+1952+1953) pe COL2,SELECT
+  NVAL(SUM(CASE WHEN D.RIND IN ('1950') THEN D.COL1 END)) ||' < '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('1951','1952','1953') THEN D.COL2 END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('1950','1951','1952','1953')
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('1950') THEN D.COL1 END)) < 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1951','1952','1953') THEN D.COL2 END)),1,1
+45-062,Rind.(1900)=Rind.(1910+1920+1930+1940+1950+1960) pe COL1,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1900') THEN DECODE(CC.NR_COLUMN, '1', D.COL1) END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('1910','1920','1930','1940','1950','1960') THEN DECODE(CC.NR_COLUMN, '1', D.COL1) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL                               
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('1900','1910','1920','1930','1940','1950','1960')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('1900') THEN DECODE(CC.NR_COLUMN, '1', D.COL1) END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('1910','1920','1930','1940','1950','1960') THEN DECODE(CC.NR_COLUMN, '1', D.COL1) END)),1,1
+45-063,Rind.(2000)=Rind.(1300+1400+1700+1900) pe COL1,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('2000') THEN DECODE(CC.NR_COLUMN, '1', D.COL1) END)) ||' <> '||
+  ROUND(NVAL(SUM(CASE WHEN D.RIND IN ('1300','1400','1700','1900') THEN DECODE(CC.NR_COLUMN, '1', D.COL1) END)),0)
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL                               
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('2000','1300','1400','1700','1900')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('2000') THEN DECODE(CC.NR_COLUMN, '1', D.COL1) END)) <> 
+  ROUND(NVAL(SUM(CASE WHEN D.RIND IN ('1300','1400','1700','1900') THEN DECODE(CC.NR_COLUMN, '1', D.COL1) END)),0),2,1
+45-064,Rând. 5000 col. 1   ≥ rând. 5100 col. 1 + (rând. 7100 col. 1 + rând. 7200 col. 1 + rând. 7300 col. 1 + rând. 7400 col. 1 + rând. 7500 col. 1 din cap. II),SELECT
+
+  TO_NUMBER(NVAL(SUM(CASE WHEN D.CAPITOL IN (399) AND D.RIND IN ('5000') THEN D.COL1 ELSE  0 END))) ||' < '||  
+  TO_NUMBER(TO_NUMBER(SUM(CASE WHEN D.CAPITOL IN (399) AND D.RIND IN ('5100') THEN D.COL1 ELSE  0  END))  
+  + TO_NUMBER(NVAL(SUM(CASE WHEN D.CAPITOL IN (401) AND D.RIND IN ('7100','7200','7300','7400','7500') THEN D.COL1 END))))
+  AS REZULTAT
+
+
+FROM
+  VW_DATA_ALL_TEMP D            
+   
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (:CAPITOL=:CAPITOL           OR :CAPITOL <> :CAPITOL) AND
+  (:CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS <>  :CAPITOL_VERS) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399,401) 
+ 
+
+HAVING
+
+  TO_NUMBER(NVAL(SUM(CASE WHEN D.CAPITOL IN (399) AND D.RIND IN ('5000') THEN D.COL1 ELSE  0 END))) <  
+  TO_NUMBER(TO_NUMBER(SUM(CASE WHEN D.CAPITOL IN (399) AND D.RIND IN ('5100') THEN D.COL1 ELSE  0  END))  
+  + TO_NUMBER(NVAL(SUM(CASE WHEN D.CAPITOL IN (401) AND D.RIND IN ('7100','7200','7300','7400','7500') THEN D.COL1 END)))),1,1
+45-065,Rind.(6100)=Rind.(6110+...+6130) pe coloanele 1,2,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ', '2', 'COL2 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('6100') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2) END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('6110','6120','6130') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '2' AS NR_COLUMN FROM DUAL                             
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (400) AND
+  D.RIND IN ('6100','6110','6120','6130')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('6100') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2) END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('6110','6120','6130') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2) END)),1,1
+45-066,Rind.(7100)=Rind.(7110+...+7140) pe toate coloanele,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ', '2', 'COL2 ', '3', 'COL3 ', '4', 'COL4 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('7100') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('7110','7120','7130','7140') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '2' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '3' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '4' AS NR_COLUMN FROM DUAL                                
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (401) AND
+  D.RIND IN ('7100','7110','7120','7130','7140')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('7100') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('7110','7120','7130','7140') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)),1,1
+45-067,Rind.(7200)=Rind.(7210+...+7260) pe toate coloanele,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ', '2', 'COL2 ', '3', 'COL3 ', '4', 'COL4 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('7200') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('7210','7220','7230','7240','7250','7260') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '2' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '3' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '4' AS NR_COLUMN FROM DUAL                                
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (401) AND
+  D.RIND IN ('7200','7210','7220','7230','7240','7250','7260')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('7200') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('7210','7220','7230','7240','7250','7260') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)),1,1
+45-068,Rind.(7300)=Rind.(7310+...+7330) pe toate coloanele,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ', '2', 'COL2 ', '3', 'COL3 ', '4', 'COL4 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('7300') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('7310','7320','7330') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '2' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '3' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '4' AS NR_COLUMN FROM DUAL                                
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (401) AND
+  D.RIND IN ('7300','7310','7320','7330')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('7300') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('7310','7320','7330') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)),1,1
+45-069,Rind.(7400)=Rind.(7410+...+7490) pe toate coloanele,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ', '2', 'COL2 ', '3', 'COL3 ', '4', 'COL4 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('7400') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('7410','7420','7430','7440','7450','7460','7470','7480','7490') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '2' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '3' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '4' AS NR_COLUMN FROM DUAL                                
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (401) AND
+  D.RIND IN ('7400','7410','7420','7430','7440','7450','7460','7470','7480','7490')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('7400') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('7410','7420','7430','7440','7450','7460','7470','7480','7490') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)),1,1
+45-070,Rind.(7500)=Rind.(7510+7520) pe toate coloanele,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ', '2', 'COL2 ', '3', 'COL3 ', '4', 'COL4 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('7500') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('7510','7520') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '2' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '3' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '4' AS NR_COLUMN FROM DUAL                                
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (401) AND
+  D.RIND IN ('7500','7510','7520')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('7500') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('7510','7520') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4) END)),1,1
+45-071,Cap.II daca COL2=0, atunci COL4=0; daca COL2 nu este =0, atunci COL4 tot nu este =0,SELECT
+   'Rind.'||D.RIND||' COL2='||NVAL(SUM(D.COL2))|| ' = 0 dar Rind.'||D.RIND||' COL4=' ||NVAL(SUM(D.COL4))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D 
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (401) AND
+  D.RIND NOT IN ('7610')
+GROUP BY
+  D.RIND
+HAVING
+  NVAL(SUM(D.COL2)) = 0 AND
+  NVAL(SUM(D.COL4)) > 0
+,1,1
+45-072,Rind.7640>=Rind.7641,SELECT
+  NVAL(SUM(CASE WHEN D.RIND IN ('7640') THEN D.COL1 ELSE 0 END)) ||' < '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('7641') THEN D.COL1 ELSE 0 END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D
+WHERE
+   D.PERIOADA IN (:PERIOADA) AND
+  (D.CUIIO=:CUIIO               OR :CUIIO = -1) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               OR :FORM = -1) AND
+  (D.FORM_VERS=:FORM_VERS  OR :FORM_VERS = -1) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (402) AND
+  D.RIND IN ('7640','7641')
+
+
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('7640') THEN D.COL1 ELSE 0 END))  <
+  NVAL(SUM(CASE WHEN D.RIND IN ('7641') THEN D.COL1 ELSE 0 END)),1,1
+45-073,Rind.7740>=Rind.7741,SELECT
+  NVAL(SUM(CASE WHEN D.RIND IN ('7740') THEN D.COL1 ELSE 0 END)) ||' < '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('7741') THEN D.COL1 ELSE 0 END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D
+WHERE
+   D.PERIOADA IN (:PERIOADA) AND
+  (D.CUIIO=:CUIIO               OR :CUIIO = -1) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               OR :FORM = -1) AND
+  (D.FORM_VERS=:FORM_VERS  OR :FORM_VERS = -1) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (402) AND
+  D.RIND IN ('7740','7741')
+
+
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('7740') THEN D.COL1 ELSE 0 END))  <
+  NVAL(SUM(CASE WHEN D.RIND IN ('7741') THEN D.COL1 ELSE 0 END)),1,1
+45-074,Rind.(de la 8100, 8110 ... 8170, 8200 )COL1=Rind.(de la 8100, 8110 ... 8170, 8200 ) pe coloanele 2,3,4,SELECT DISTINCT 
+  'Rind.'||
+  
+  D.RIND  ||': COL1='||  SUM(D.COL1) ||' <> COL2+3+4= '
+  ||  NVAL(SUM(D.COL2)) + NVAL(SUM(D.COL3)) + NVAL(SUM(D.COL4))
+  
+
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (421) AND
+  D.RIND IN ('8100','8110','8120','8130','8140','8150','8160','8170','8200')
+GROUP BY
+  D.RIND
+HAVING
+  NVAL(SUM(D.COL1)) <>
+  NVAL(SUM(D.COL2)) + NVAL(SUM(D.COL3)) + NVAL(SUM(D.COL4)),1,1
+45-075,Rind.(8100)=Rind.(8110+...+8170) pe toate coloanele,SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ', '2', 'COL2 ', '3', 'COL3 ', '4', 'COL4 ', '5', 'COL5 ', '6', 'COL6 ', '7', 'COL7 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('8100') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4, '5', D.COL5, '6', 'COL6 ', '7', 'COL7 ') END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('8110','8120','8130','8140','8150','8160','8170') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4, '5', D.COL5, '6', 'COL6 ', '7', 'COL7 ') END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '2' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '3' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '4' AS NR_COLUMN FROM DUAL UNION                                  
+       SELECT '5' AS NR_COLUMN FROM DUAL                                 
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (421) AND
+  D.RIND IN ('8100','8110','8120','8130','8140','8150','8160','8170')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('8100') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4, '5', D.COL5, '6', 'COL6 ', '7', 'COL7 ') END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('8110','8120','8130','8140','8150','8160','8170') THEN DECODE(CC.NR_COLUMN, '1', D.COL1, '2', D.COL2, '3', D.COL3, '4', D.COL4, '5', D.COL5, '6', 'COL6 ', '7', 'COL7 ') END)),1,1
+45-076,Rind.(8300)=Rind.(8310+...+8360) pe COL2,SELECT
+DECODE(CC.NR_COLUMN, '2', 'COL2 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('8300') THEN DECODE(CC.NR_COLUMN, '2', D.COL2) END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('8310','8320','8330','8340','8350','8360') THEN DECODE(CC.NR_COLUMN, '2', D.COL2) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '2' AS NR_COLUMN FROM DUAL                               
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (422) AND
+  D.RIND IN ('8300','8310','8320','8330','8340','8350','8360')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('8300') THEN DECODE(CC.NR_COLUMN, '2', D.COL2) END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('8310','8320','8330','8340','8350','8360') THEN DECODE(CC.NR_COLUMN, '2', D.COL2) END)),1,1
+45-077,Rind.(8400)=Rind.(8410+...+8440),SELECT
+DECODE(CC.NR_COLUMN, '1', 'COL1 ')||': '|| 
+  NVAL(SUM(CASE WHEN D.RIND IN ('8400') THEN DECODE(CC.NR_COLUMN, '1', D.COL1) END)) ||' <> '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('8410','8420','8430','8440') THEN DECODE(CC.NR_COLUMN, '1', D.COL1) END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D,             
+       (                                                                        
+       SELECT '1' AS NR_COLUMN FROM DUAL                               
+       ) CC  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (423) AND
+  D.RIND IN ('8400','8410','8420','8430','8440')
+GROUP BY
+  CC.NR_COLUMN
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('8400') THEN DECODE(CC.NR_COLUMN, '1', D.COL1) END)) <> 
+  NVAL(SUM(CASE WHEN D.RIND IN ('8410','8420','8430','8440') THEN DECODE(CC.NR_COLUMN, '1', D.COL1) END)),1,1
+45-078,Rând. 5100 col. 1 ≥ rând. 2000 col.1 - rând. 2100 col. 1,SELECT
+
+  TO_NUMBER(CIS2.NVAL(SUM(CASE WHEN D.CAPITOL IN (399) AND D.RIND IN ('5100') THEN D.COL1 ELSE 0 END))) ||' < '||  
+  TO_NUMBER(CIS2.NVAL(SUM(CASE WHEN D.CAPITOL IN (399) AND D.RIND IN ('2000') THEN D.COL1 ELSE 0 END))-
+            CIS2.NVAL(SUM(CASE WHEN D.CAPITOL IN (399) AND D.RIND IN ('2100') THEN D.COL1 ELSE 0 END))) 
+  
+ AS REZULTAT
+
+FROM
+  CIS2.VW_DATA_ALL_TEMP D            
+   
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (:CAPITOL=:CAPITOL           OR :CAPITOL <> :CAPITOL) AND
+  (:CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS <>  :CAPITOL_VERS) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) 
+ 
+
+HAVING
+
+  TO_NUMBER(CIS2.NVAL(SUM(CASE WHEN D.CAPITOL IN (399) AND D.RIND IN ('5100') THEN D.COL1 ELSE 0 END)))  <   
+  TO_NUMBER(CIS2.NVAL(SUM(CASE WHEN D.CAPITOL IN (399) AND D.RIND IN ('2000') THEN D.COL1 ELSE 0 END))-
+            CIS2.NVAL(SUM(CASE WHEN D.CAPITOL IN (399) AND D.RIND IN ('2100') THEN D.COL1 ELSE 0 END))) 
+,1,1
+45-081,Cap.I col.1 rind.1620 ≥ cap.VIII rind.8700 col.1 sau col.2 sau col.3 sau col.4, respectiv si pe rind.1621....1636,SELECT
+--D.RIND ||
+CASE 
+   
+  WHEN
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1621') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8710') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+   THEN 'Verificati Rd. 1621<8710 : '|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1621') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) ||'<'|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8710') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END)) 
+  
+  WHEN
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1622') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8720') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+   THEN 'Verificati Rd. 1622<8720 : '|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1622') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) ||'<'|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8720') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))  
+  
+  WHEN
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1623') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8730') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  THEN 'Verificati Rd. 1623<8730 : '|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1623') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) ||'<'|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('87310') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))  
+  
+  WHEN
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1624') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8740') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  THEN 'Verificati Rd. 1624<8740 : '|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1624') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) ||'<'|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8740') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))  
+  
+  WHEN
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1625') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8750') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  THEN 'Verificati Rd. 1625<8750 : '|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1625') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) ||'<'|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8750') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))  
+  
+  WHEN
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1626') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8760') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  THEN 'Verificati Rd. 1626<8760 : '|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1626') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) ||'<'|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8760') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))  
+  
+  WHEN
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1627') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8770') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  THEN 'Verificati Rd. 1627<8770 : '|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1627') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) ||'<'|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8770') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))  
+  
+  WHEN
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1628') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8780') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  THEN 'Verificati Rd. 1628<8780 : '|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1628') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) ||'<'|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8780') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))  
+  
+  WHEN
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1629') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8790') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  THEN 'Verificati Rd. 1629<8790 : '|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1629') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) ||'<'|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8790') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))  
+  
+  WHEN
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1630') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8800') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  THEN 'Verificati Rd. 1630<8800 : '|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1630') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) ||'<'|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8800') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END)) 
+  
+  WHEN
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1631') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8810') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  THEN 'Verificati Rd. 1631<8810 : '|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1631') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) ||'<'|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8810') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))  
+  
+  WHEN
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1632') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8820') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  THEN 'Verificati Rd. 1632<8820 : '|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1632') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) ||'<'|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8820') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))  
+  
+  WHEN
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1633') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8830') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  THEN 'Verificati Rd. 1633<8830 : '|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1633') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) ||'<'|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8830') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))  
+  
+  WHEN
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1634') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8840') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  THEN 'Verificati Rd. 1634<8840 : '|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1634') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) ||'<'|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8840') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))  
+  
+  WHEN
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1635') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8850') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  THEN 'Verificati Rd. 1635<8850 : '|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1635') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) ||'<'|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8850') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))  
+  
+  WHEN
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1636') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8860') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  THEN 'Verificati Rd. 1636<8860 : '|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1636') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) ||'<'|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8860') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))  
+  
+  WHEN
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1620') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8700') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  THEN 'Verificati Rd. 1620<8700 : '|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1620') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) ||'<'|| 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8700') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))  
+  
+  END
+  AS REZULTAT
+
+FROM
+  CIS2.VW_DATA_ALL_TEMP D
+WHERE
+  (D.PERIOADA IN (:PERIOADA)) AND
+  (D.CUIIO=:CUIIO ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS  OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM) AND
+  (D.FORM_VERS=:FORM_VERS) AND
+  (D.CAPITOL=:CAPITOL OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399,425) 
+  
+--GROUP BY D.RIND 
+
+HAVING
+ 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1621') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8710') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  OR
+  
+  
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1622') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8720') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  OR 
+  
+  
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1623') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8730') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  OR 
+  
+   
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1624') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8740') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  OR 
+  
+  
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1625') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8750') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  OR 
+  
+   
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1626') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8760') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  OR
+  
+   
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1627') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8770') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  OR
+  
+   
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1628') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8780') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  OR 
+  
+   
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1629') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8790') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  OR
+    
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1630') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8800') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  OR
+  
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1631') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8810') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  OR
+    
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1632') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8820') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  OR
+  
+  
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1633') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8830') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  OR
+  
+  
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1634') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8840') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  OR
+  
+  
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1635') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8850') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  OR  
+  
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1636') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8860') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+  
+  OR
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('1620') AND D.CAPITOL IN (399) THEN  CIS2.NVAL(D.COL1) END)) < 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8700') AND D.CAPITOL IN (425) THEN  CIS2.NVAL(D.COL1)+CIS2.NVAL(D.COL2)+CIS2.NVAL(D.COL3)+CIS2.NVAL(D.COL4) END))
+ 
+,1,1
+45-082,Cap.VII Rând.8500...rind.8660 col. col.1 ≥ Rând.8500...rind.8660 col.2,SELECT 
+ 'Rd.'||D.RIND|| ', '||
+ 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660') THEN  CIS2.NVAL(D.COL1) END))||'<'||
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660') THEN  CIS2.NVAL(D.COL2) END)) 
+
+AS REZULTAT
+FROM
+  CIS2.VW_DATA_ALL_TEMP D
+WHERE
+  (D.PERIOADA IN (:PERIOADA) ) AND
+  (D.CUIIO=:CUIIO            ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM            ) AND
+  (D.FORM_VERS=:FORM_VERS    ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+ 
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (424) AND
+  D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660')
+
+ GROUP BY 
+ 
+ D.RIND
+ 
+ HAVING  
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660') THEN  CIS2.NVAL(D.COL1) END))<
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660') THEN  CIS2.NVAL(D.COL2) END)) 
+,1,1
+45-083,Cap.VII Rând.8500...rind.8660 col. col.3 ≥ Rând.8500...rind.8660 col.4,SELECT 
+ 'Rd.'||D.RIND|| ', '||
+ 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660') THEN  CIS2.NVAL(D.COL3) END))||'<'||
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660') THEN  CIS2.NVAL(D.COL4) END)) 
+
+AS REZULTAT
+FROM
+CIS2.VW_DATA_ALL_TEMP D
+WHERE
+  (D.PERIOADA IN (:PERIOADA) ) AND
+  (D.CUIIO=:CUIIO            ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM            ) AND
+  (D.FORM_VERS=:FORM_VERS    ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+ 
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (424) AND
+  D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660')
+
+ GROUP BY 
+ 
+ D.RIND
+ 
+ HAVING  
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660') THEN  CIS2.NVAL(D.COL3) END))<
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660') THEN  CIS2.NVAL(D.COL4) END)) 
+,1,1
+45-084,Cap.VII Rând.8500...rind.8660 col. col.5 ≥ Rând.8500...rind.8660 col.6,SELECT 
+ 'Rd.'||D.RIND|| ', '||
+ 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660') THEN  CIS2.NVAL(D.COL5) END))||'<'||
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660') THEN  CIS2.NVAL(D.COL6) END)) 
+
+AS REZULTAT
+FROM
+CIS2.VW_DATA_ALL_TEMP D
+WHERE
+  (D.PERIOADA IN (:PERIOADA) ) AND
+  (D.CUIIO=:CUIIO            ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM            ) AND
+  (D.FORM_VERS=:FORM_VERS    ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+ 
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (424) AND
+  D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660')
+
+ GROUP BY 
+ 
+ D.RIND
+ 
+ HAVING  
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660') THEN  CIS2.NVAL(D.COL5) END))<
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660') THEN  CIS2.NVAL(D.COL6) END)) 
+,1,1
+45-085,Cap.VII Rând.8500...rind.8660 col. col.7 ≥ Rând.8500...rind.8660 col.8,SELECT 
+ 'Rd.'||D.RIND|| ', '||
+ 
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660') THEN  CIS2.NVAL(D.COL7) END))||'<'||
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660') THEN  CIS2.NVAL(D.COL8) END)) 
+
+AS REZULTAT
+FROM
+CIS2.VW_DATA_ALL_TEMP D
+WHERE
+  (D.PERIOADA IN (:PERIOADA) ) AND
+  (D.CUIIO=:CUIIO            ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM            ) AND
+  (D.FORM_VERS=:FORM_VERS    ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+ 
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (424) AND
+  D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660')
+
+ GROUP BY 
+ 
+ D.RIND
+ 
+ HAVING  
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660') THEN  CIS2.NVAL(D.COL7) END))<
+  CIS2.NVAL(SUM(CASE WHEN D.RIND IN ('8500','8510','8520','8530','8540','8600','8610','8620','8630','8640','8650','8660') THEN  CIS2.NVAL(D.COL8) END)) 
+,1,1
+45-086,Cap.I Rind. 2000 col.1 >= rind.2100 col.1,SELECT
+  NVAL(SUM(CASE WHEN D.RIND IN ('2000') THEN D.COL1 END)) ||' < '||
+  NVAL(SUM(CASE WHEN D.RIND IN ('2100') THEN D.COL1 END))
+  AS REZULTAT
+
+FROM
+  VW_DATA_ALL_TEMP D  
+WHERE
+  (D.PERIOADA IN (:PERIOADA)          ) AND
+  (D.CUIIO=:CUIIO                ) AND
+  (D.CUIIO_VERS=:CUIIO_VERS     OR :CUIIO_VERS = -1) AND
+  (D.FORM = :FORM               ) AND
+  (D.FORM_VERS=:FORM_VERS ) AND
+  (D.CAPITOL=:CAPITOL           OR :CAPITOL = -1) AND
+  (D.CAPITOL_VERS=:CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+  (D.ID_MD=:ID_MD               OR :ID_MD = -1) AND
+  
+  D.FORM IN (45)  AND
+  D.CAPITOL IN (399) AND
+  D.RIND IN ('2100','2000')
+HAVING
+  NVAL(SUM(CASE WHEN D.RIND IN ('2000') THEN D.COL1 END)) < 
+  NVAL(SUM(CASE WHEN D.RIND IN ('2100') THEN D.COL1 END)),1,1
+45-087,Cap.II 6100 pina la rind.6400 col.2 daca sunt date, si in col.1 nu sunt date,SELECT
+    'RIND ' || D.RIND || ': COL2 = ' || NVAL(D.COL2) ||
+    ', dar COL1 nu este completat' AS REZULTAT
+FROM VW_DATA_ALL_TEMP D
+WHERE
+    D.PERIOADA IN (:PERIOADA)
+    AND D.CUIIO = :CUIIO
+    AND (D.CUIIO_VERS = :CUIIO_VERS OR :CUIIO_VERS = -1)
+    AND D.FORM = :FORM
+    AND D.FORM_VERS = :FORM_VERS
+    AND (D.CAPITOL = :CAPITOL OR :CAPITOL = -1)
+    AND (D.CAPITOL_VERS = :CAPITOL_VERS OR :CAPITOL_VERS = -1)
+    AND (D.ID_MD = :ID_MD OR :ID_MD = -1)
+
+    AND D.FORM = 45
+    AND D.CAPITOL = 400
+
+    AND D.RIND >= '6100'
+    AND D.RIND <= '6400'
+
+    AND NVL(D.COL2, 0) <> 0
+    AND NVL(D.COL1, 0) = 0,1,1
