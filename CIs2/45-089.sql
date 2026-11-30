@@ -2,6 +2,7 @@
 -- FORMULA: Cap.I Rind.(1620-1636)
 -- Daca COL3 contine date, COL1 si COL2
 -- trebuie sa contina date pe acelasi rind.
+-- Valorile NULL si 0 se considera celule necompletate.
 -- PRIORITATEA: 1
 -- STATUT: 1
 
@@ -35,10 +36,10 @@ WHERE
 GROUP BY
     D.RIND
 HAVING
-    SUM(D.COL3) IS NOT NULL
+    CIS2.NVAL(SUM(D.COL3)) <> 0
     AND
     (
-        SUM(D.COL1) IS NULL
+        CIS2.NVAL(SUM(D.COL1)) = 0
         OR
-        SUM(D.COL2) IS NULL
+        CIS2.NVAL(SUM(D.COL2)) = 0
     );
